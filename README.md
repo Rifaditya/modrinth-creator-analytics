@@ -3,7 +3,7 @@
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.35%2B-FF4B4B?style=for-the-badge&logo=Streamlit&logoColor=white)](https://streamlit.io/)
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Plotly](https://img.shields.io/badge/Plotly-5.20%2B-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)](https://plotly.com/)
-[![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/License-DSRL%20v1.0-blue?style=for-the-badge)](https://rifaditya.github.io/DSRL/license.html)
 [![Zero-Keys](https://img.shields.io/badge/API%20Keys-Zero%20Required-success?style=for-the-badge)](#-1-click-streamlit-community-cloud-deployment)
 
 > **Autonomous Executive Intelligence Suite for Minecraft Mod Creators**  
@@ -241,5 +241,5 @@ Total Verification Duration                   |        |  25.93s
 
 ## 📄 License & Attribution
 
-Distributed under the **GNU General Public License v3.0** (`GPL-3.0`). See `LICENSE` for details.  
+Distributed under the **[Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/license.html)** (`DSRL-1.0`). See `LICENSE` for details.  
 Built with pride for the Minecraft creator ecosystem by **Dasik (Rifaditya)**.
