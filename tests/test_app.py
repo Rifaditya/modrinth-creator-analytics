@@ -338,6 +338,69 @@ def test_app_tab6_econometrics_render(app_path: str):
     assert has_waterfall_callout, "Growth waterfall callout not found in markdown"
 
 
+def test_app_staleness_warning_banner(app_path: str):
+    """Verify sidebar displays >14d staleness warning for bundled historical CSV exports."""
+    at = AppTest.from_file(app_path, default_timeout=30)
+    at.run()
+    assert not at.exception
+    warnings = [str(w.value) for w in at.warning]
+    assert any("days old" in w and "Manual Modrinth CSV exports" in w for w in warnings), (
+        f"Expected >14d staleness warning in sidebar, got: {warnings}"
+    )
+
+
+def test_refresh_version_catalog_append_only_non_overwrite(tmp_path: Path):
+    """Verify catalog refresher never overwrites existing keys and filters by --since."""
+    import json
+    from scripts.refresh_version_catalog import merge_versions_append_only, write_catalog_atomic
+
+    sentinel = {
+        "project_id": "orig_proj",
+        "project_title": "Original Title",
+        "project_slug": "orig-slug",
+        "version_id": "existing1",
+        "version_number": "1.0.0+1.21.1",
+        "game_versions": ["1.21.1"],
+        "primary_game_version": "1.21.1",
+    }
+    catalog = {"existing1": sentinel, "1.0.0+1.21.1": sentinel}
+    project = {"id": "p1", "title": "New Mod", "slug": "new-mod"}
+    versions = [
+        {
+            "id": "old_ver",
+            "version_number": "0.9.0+1.21.1",
+            "date_published": "2026-10-13T23:59:59Z",
+            "game_versions": ["1.21.1"],
+        },
+        {
+            "id": "existing1",
+            "version_number": "1.0.0+1.21.1",
+            "date_published": "2026-10-15T12:00:00Z",
+            "game_versions": ["26.1"],
+        },
+        {
+            "id": "new_ver",
+            "version_number": "1.1.0+26.1",
+            "date_published": "2026-10-14T00:00:00Z",
+            "game_versions": ["26.1"],
+        },
+    ]
+
+    updated, added = merge_versions_append_only(catalog, project, versions, since="2026-10-14")
+    assert added == 2
+    assert "old_ver" not in updated
+    assert updated["existing1"] == sentinel
+    assert updated["1.0.0+1.21.1"] == sentinel
+    assert updated["new_ver"]["primary_game_version"] == "26.1"
+    assert updated["1.1.0+26.1"]["version_id"] == "new_ver"
+
+    out_path = tmp_path / "catalog.json"
+    write_catalog_atomic(out_path, updated)
+    loaded = json.loads(out_path.read_text(encoding="utf-8"))
+    assert loaded == updated
+
+
+
 
 
 

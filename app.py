@@ -236,6 +236,13 @@ def render_sidebar(raw_bundle: ModrinthDataBundle) -> tuple[ModrinthDataBundle, 
         min_date = datetime.date(2026, 4, 16)
         max_date = datetime.date(2026, 10, 13)
 
+    dataset_age_days = (datetime.date.today() - max_date).days
+    if dataset_age_days > 14:
+        st.sidebar.warning(
+            f"⚠️ Manual Modrinth CSV exports are {dataset_age_days} days old "
+            f"(latest: {max_date.isoformat()}). Export fresh CSVs from Modrinth Studio and upload below."
+        )
+
     selected_dates = st.sidebar.date_input(
         "Select Time Window",
         value=(min_date, max_date),
